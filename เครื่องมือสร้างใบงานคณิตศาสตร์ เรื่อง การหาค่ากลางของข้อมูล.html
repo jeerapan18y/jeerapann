@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<!-- saved from url=(0271)file:///C:/Users/NEO50A/Downloads/%E0%B9%83%E0%B8%9A%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%AB%E0%B8%B2%E0%B8%84%E0%B9%88%E0%B8%B2%E0%B8%81%E0%B8%A5%E0%B8%B2%E0%B8%87-%E0%B8%88%E0%B8%B5%E0%B8%A3%E0%B8%B2%E0%B8%9E%E0%B8%A3%E0%B8%A3%E0%B8%93%20(2).html -->
+<html lang="th"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>เครื่องมือสร้างใบงานคณิตศาสตร์ เรื่อง การหาค่ากลางของข้อมูล</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./เครื่องมือสร้างใบงานคณิตศาสตร์ เรื่อง การหาค่ากลางของข้อมูล_files/css2" rel="stylesheet">
+<script src="./เครื่องมือสร้างใบงานคณิตศาสตร์ เรื่อง การหาค่ากลางของข้อมูล_files/html2canvas.min.js.download"></script>
+<style>
+:root {
+  --primary: #6366f1;
+  --dark: #312e81;
+  --secondary: #ec4899;
+  --accent: #f59e0b;
+  --green: #059669;
+  --green-bg: #ecfdf5;
+  --paper1: #eef2ff;
+  --paper2: #fdf2f8;
+  --border: #c7d2fe;
+  --card: #e2e8f0;
+  --ink: #1e293b;
+  --muted: #64748b;
+  --bg-grad: radial-gradient(circle at top left, #e0e7ff 0%, #f8fafc 45%, #fce7f3 100%);
+}
+[data-theme="2"] {
+  --primary: #0284c7;
+  --dark: #0c4a6e;
+  --secondary: #38bdf8;
+  --accent: #0ea5e9;
+  --paper1: #f0f9ff;
+  --paper2: #e0f2fe;
+  --border: #bae6fd;
+  --card: #dbeafe;
+  --bg-grad: radial-gradient(circle at top left, #e0f2fe 0%, #f8fafc 45%, #cffafe 100%);
+}
+[data-theme="3"] {
+  --primary: #059669;
+  --dark: #064e3b;
+  --secondary: #34d399;
+  --accent: #d97706;
+  --paper1: #ecfdf5;
+  --paper2: #f0fdf4;
+  --border: #a7f3d0;
+  --card: #d1fae5;
+  --bg-grad: radial-gradient(circle at top left, #d1fae5 0%, #f8fafc 45%, #fef3c7 100%);
+}
+[data-theme="4"] {
+  --primary: #ea580c;
+  --dark: #7c2d12;
+  --secondary: #fb923c;
+  --accent: #eab308;
+  --paper1: #fff7ed;
+  --paper2: #fefce8;
+  --border: #fed7aa;
+  --card: #ffedd5;
+  --bg-grad: radial-gradient(circle at top left, #ffedd5 0%, #f8fafc 45%, #fef9c3 100%);
+}
+[data-theme="5"] {
+  --primary: #334155;
+  --dark: #0f172a;
+  --secondary: #64748b;
+  --accent: #475569;
+  --paper1: #f8fafc;
+  --paper2: #f1f5f9;
+  --border: #cbd5e1;
+  --card: #e2e8f0;
+  --bg-grad: radial-gradient(circle at top left, #e2e8f0 0%, #f8fafc 50%, #cbd5e1 100%);
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 24px;
+  background: var(--bg-grad);
+  min-height: 100vh;
+  font-family: 'Kanit', sans-serif;
+  color: var(--ink);
+  transition: background 0.3s ease;
+}
+
+.app {
+  max-width: 1460px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 365px minmax(0, 1fr);
+  gap: 26px;
+  align-items: start;
+}
+
+/* Control Panel */
+.panel {
+  position: sticky;
+  top: 20px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 26px;
+  box-shadow: 0 24px 50px -15px rgba(15, 23, 42, 0.13);
+  padding: 24px;
+}
+
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, var(--paper1), var(--paper2));
+  color: var(--dark);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.panel h1 {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--dark);
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.sub {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 4px 0 16px;
+}
+
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, var(--border), transparent);
+  margin: 14px 0;
+}
+
+.field { margin: 11px 0; }
+.field label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13.5px;
+  font-weight: 500;
+  margin-bottom: 5px;
+  color: #334155;
+}
+
+.badge-limit {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--paper1);
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+
+.field select,
+.field input[type="number"],
+.field input[type="text"] {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  font: 400 14px 'Kanit', sans-serif;
+  background: #ffffff;
+  color: #1e293b;
+  transition: all 0.2s ease;
+}
+
+.field select:focus,
+.field input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.hint {
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.45;
+  margin-top: 4px;
+}
+
+/* Theme Selector */
+.theme-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 7px;
+}
+.theme-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 7px 4px;
+  background: white;
+  cursor: pointer;
+  font: 400 11.5px 'Kanit', sans-serif;
+  color: #475569;
+  transition: all 0.15s ease;
+}
+.theme-btn .dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.6);
+}
+.theme-btn.active {
+  border-color: var(--primary);
+  background: var(--paper1);
+  color: var(--dark);
+  font-weight: 600;
+}
+
+/* Action Buttons */
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-top: 16px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 13px;
+  padding: 11px 12px;
+  color: white;
+  font: 500 14px 'Kanit', sans-serif;
+  cursor: pointer;
+  box-shadow: 0 6px 15px -4px rgba(15, 23, 42, 0.22);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+.btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn-full { grid-column: 1 / -1; }
+.generate { background: linear-gradient(135deg, var(--primary), var(--dark)); }
+.answers { background: linear-gradient(135deg, #10b981, #059669); }
+.print { background: linear-gradient(135deg, #f43f5e, #e11d48); }
+.jpg { background: linear-gradient(135deg, #0ea5e9, #2563eb); }
+
+.note {
+  background: linear-gradient(180deg, #f8fafc, #f1f5f9);
+  border: 1px dashed #cbd5e1;
+  border-radius: 14px;
+  margin-top: 15px;
+  padding: 11px 13px;
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.note strong { color: var(--dark); }
+
+/* Preview Area */
+.preview {
+  background: rgba(255, 255, 255, 0.74);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  border-radius: 26px;
+  box-shadow: 0 20px 45px -15px rgba(15, 23, 42, 0.08);
+  padding: 22px 26px 32px;
+}
+
+.preview-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e2e8f0;
+}
+.preview-head h2 {
+  font-size: 17.5px;
+  font-weight: 600;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--dark);
+}
+.preview-pill {
+  background: white;
+  border: 1.5px solid var(--border);
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  color: var(--dark);
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+/* A4 Sheet Styling */
+.sheet {
+  position: relative;
+  background: #ffffff;
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto 28px;
+  padding: 32px 36px 26px;
+  min-height: 1120px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 14px 36px -8px rgba(15, 23, 42, 0.13);
+  display: flex;
+  flex-direction: column;
+}
+.sheet:not(:first-child) {
+  break-before: page;
+  page-break-before: always;
+}
+
+/* Modern Decorative Top Banner */
+.sheet-banner {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(125deg, var(--paper1) 0%, #ffffff 55%, var(--paper2) 100%);
+  border: 2px solid var(--border);
+  border-radius: 20px;
+  padding: 18px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.sheet-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--primary) 1.1px, transparent 1.1px);
+  background-size: 16px 16px;
+  opacity: 0.08;
+  pointer-events: none;
+}
+.sheet-banner::after {
+  content: "";
+  position: absolute;
+  right: -30px;
+  top: -30px;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--primary) 14%, transparent), transparent 70%);
+  pointer-events: none;
+}
+.banner-left { position: relative; z-index: 1; }
+.subject-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: linear-gradient(135deg, var(--primary), var(--dark));
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 3px 12px;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+  margin-bottom: 6px;
+}
+.sheet-banner h1 {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--dark);
+  margin: 0;
+  line-height: 1.25;
+}
+.sheet-subtitle {
+  font-size: 13.5px;
+  color: #475569;
+  margin: 3px 0 0;
+}
+
+.banner-right {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.set-badge {
+  background: #ffffff;
+  border: 1.5px solid var(--primary);
+  color: var(--dark);
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 5px 14px;
+  border-radius: 12px;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.06);
+}
+.level-badge {
+  font-size: 11.5px;
+  color: var(--dark);
+  font-weight: 500;
+  background: var(--paper1);
+  border: 1px solid var(--border);
+  padding: 2px 11px;
+  border-radius: 999px;
+}
+
+/* Student Info Box */
+.student-bar {
+  display: grid;
+  grid-template-columns: 2.1fr 1.1fr 0.9fr;
+  gap: 10px;
+  margin: 14px 0 11px;
+}
+.info-box {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 13.5px;
+  color: #334155;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.info-box strong {
+  color: var(--dark);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.dotted-line {
+  flex: 1;
+  border-bottom: 1.5px dotted #94a3b8;
+  height: 16px;
+}
+.score-box {
+  background: var(--paper1);
+  border: 1.5px solid var(--border);
+  justify-content: center;
+  font-weight: 600;
+  color: var(--dark);
+}
+
+/* Instruction Callout */
+.instruction {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  border: 1.5px solid var(--border);
+  border-left: 5px solid var(--primary);
+  padding: 9px 14px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  color: #334155;
+  margin-bottom: 14px;
+}
+.instruction-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--paper1);
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+/* Questions Grid */
+.questions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 11px 15px;
+  flex: 1;
+  align-content: start;
+}
+
+.q {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #ffffff;
+  border: 1.5px solid var(--card);
+  border-radius: 15px;
+  padding: 10px 14px;
+  min-height: 92px;
+  break-inside: avoid;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.02);
+}
+.q-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.q-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.num {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--primary), var(--dark));
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  flex-shrink: 0;
+  box-shadow: 0 3px 8px -2px color-mix(in srgb, var(--primary) 45%, transparent);
+}
+.q-prompt {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--dark);
+}
+.q-type-pill {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--primary);
+  background: var(--paper1);
+  border: 1px solid var(--border);
+  padding: 1px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.data-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-family: 'Sarabun', 'Kanit', sans-serif;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #0f172a;
+}
+.data-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  padding: 1px 6px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+/* Answer / Workspace Area */
+.q-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed #e2e8f0;
+}
+.ans-label {
+  font-size: 12.5px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.blank {
+  min-width: 150px;
+  height: 24px;
+  border-bottom: 1.5px dotted #94a3b8;
+  text-align: center;
+  font-family: 'Sarabun', 'Kanit', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--green);
+  padding: 0 10px;
+}
+
+/* Show-Work Mode */
+.questions.work-mode .q {
+  min-height: 138px;
+}
+.work-lines {
+  display: none;
+  margin-top: 7px;
+}
+.questions.work-mode .work-lines {
+  display: block;
+}
+.work-line {
+  min-height: 24px;
+  border-bottom: 1px dashed #cbd5e1;
+  font-family: 'Sarabun', 'Kanit', sans-serif;
+  font-size: 12.5px;
+  color: #047857;
+  padding: 2px 4px;
+  display: flex;
+  align-items: center;
+  line-height: 1.35;
+}
+
+/* Revealed Answer State */
+.show-answers .blank {
+  border-bottom: 0;
+  background: var(--green-bg);
+  border: 1px solid #a7f3d0;
+  border-radius: 7px;
+  height: auto;
+  min-height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Footer */
+.sheet-footer {
+  margin-top: 18px;
+  padding-top: 10px;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: #475569;
+  font-weight: 500;
+}
+.author-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--dark);
+  font-weight: 600;
+}
+.formula-hint {
+  background: var(--paper1);
+  border: 1px solid var(--border);
+  padding: 3px 11px;
+  border-radius: 999px;
+  color: var(--dark);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.saving {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+  z-index: 50;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+@media (max-width: 960px) {
+  body { padding: 14px; }
+  .app { grid-template-columns: 1fr; }
+  .panel { position: static; }
+  .sheet { padding: 24px 20px; min-height: 0; }
+}
+@media (max-width: 600px) {
+  .sheet-banner { flex-direction: column; align-items: flex-start; }
+  .banner-right { align-items: flex-start; flex-direction: row; }
+  .student-bar { grid-template-columns: 1fr; }
+  .questions { grid-template-columns: 1fr; }
+  .sheet-footer { flex-direction: column; align-items: flex-start; }
+}
+@media print {
+  body { padding: 0; background: #ffffff; }
+  .app { display: block; max-width: none; }
+  .panel, .preview-head { display: none !important; }
+  .preview { padding: 0; border: 0; box-shadow: none; background: #ffffff; border-radius: 0; }
+  .sheet {
+    border: 0;
+    box-shadow: none;
+    border-radius: 0;
+    max-width: none;
+    min-height: 278mm;
+    padding: 8mm 10mm;
+    margin: 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .sheet:last-child { break-after: auto; page-break-after: auto; }
+  .q { break-inside: avoid; }
+  @page { size: A4; margin: 6mm; }
+}
+</style>
+</head>
+<body data-theme="1">
+
+<div class="app">
+  <aside class="panel">
+    <div class="brand-badge">✦ Math Statistics Studio</div>
+    <h1>ใบงานเรื่อง การหาค่ากลาง</h1>
+    <p class="sub">ค่าเฉลี่ยเลขคณิต • มัธยฐาน • ฐานนิยม (สูงสุด 40 ชุด)</p>
+
+    <div class="field">
+      <label for="schoolName">ชื่อรายวิชา / หัวข้อย่อย</label>
+      <input id="schoolName" type="text" value="คณิตศาสตร์พื้นฐาน • สถิติและการหาค่ากลางของข้อมูล" placeholder="ระบุชื่อรายวิชาหรือระดับชั้น">
+    </div>
+
+    <div class="field">
+      <label for="mode">รูปแบบการหาค่ากลาง</label>
+      <select id="mode">
+        <option value="mean">1. ค่าเฉลี่ยเลขคณิต (Mean / x̄)</option>
+        <option value="median">2. มัธยฐาน (Median)</option>
+        <option value="mode">3. ฐานนิยม (Mode)</option>
+        <option value="all_three">4. หาครบทั้ง 3 ค่าในข้อเดียว</option>
+        <option value="mixed" selected="">แบบผสมทุกรูปแบบ (แนะนำ)</option>
+      </select>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label for="count">จำนวนข้อ / แผ่น</label>
+        <input id="count" type="number" min="1" max="30" value="10">
+      </div>
+      <div class="field">
+        <label for="sheetCount">
+          <span>จำนวนชุด (แผ่น)</span>
+          <span class="badge-limit">สูงสุด 40</span>
+        </label>
+        <input id="sheetCount" type="number" min="1" max="40" value="1">
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label for="maxNum">ช่วงค่าข้อมูลสูงสุด</label>
+        <select id="maxNum">
+          <option value="15">ไม่เกิน 15</option>
+          <option value="25" selected="">ไม่เกิน 25</option>
+          <option value="50">ไม่เกิน 50</option>
+          <option value="100">ไม่เกิน 100</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="level">ระดับความยาก</label>
+        <select id="level">
+          <option value="easy">ง่าย (5–6 จำนวน)</option>
+          <option value="medium" selected="">ปานกลาง (6–8 จำนวน)</option>
+          <option value="hard">ยาก (8–10 จำนวน)</option>
+        </select>
+      </div>
+    </div>
+    <div class="hint" id="levelHint">ปานกลาง: ชุดข้อมูล 6–8 จำนวน คละทั้งจำนวนคู่และคี่ คำตอบลงตัวสวยงาม</div>
+
+    <div class="field">
+      <label for="layoutStyle">รูปแบบพื้นที่ตอบของนักเรียน</label>
+      <select id="layoutStyle">
+        <option value="compact" selected="">ช่องเติมคำตอบ (กะทัดรัด)</option>
+        <option value="work">มีบรรทัดแสดงวิธีคิด + ช่องตอบ</option>
+      </select>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="field">
+      <label>ธีมสีใบงาน</label>
+      <div class="theme-row">
+        <button type="button" data-t="1" class="theme-btn active"><span class="dot" style="background:#6366f1"></span>ม่วง</button>
+        <button type="button" data-t="2" class="theme-btn"><span class="dot" style="background:#0284c7"></span>ฟ้า</button>
+        <button type="button" data-t="3" class="theme-btn"><span class="dot" style="background:#059669"></span>เขียว</button>
+        <button type="button" data-t="4" class="theme-btn"><span class="dot" style="background:#ea580c"></span>ส้ม</button>
+        <button type="button" data-t="5" class="theme-btn"><span class="dot" style="background:#334155"></span>เทา</button>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn generate btn-full" id="new">⟳ สุ่มโจทย์ชุดใหม่</button>
+      <button type="button" class="btn answers btn-full" id="toggle">✓ แสดงเฉลย</button>
+      <button type="button" class="btn print" id="pdf">▣ พิมพ์ / PDF</button>
+      <button type="button" class="btn jpg" id="image">▧ บันทึก JPG</button>
+    </div>
+
+    <div class="note">
+      <strong>สรุปสูตรค่ากลางของข้อมูล:</strong><br>
+      • <strong>ค่าเฉลี่ยเลขคณิต (x̄)</strong> = ผลรวมของข้อมูลทั้งหมด ÷ จำนวนข้อมูล<br>
+      • <strong>มัธยฐาน (Med)</strong> = ค่ากึ่งกลางเมื่อเรียงข้อมูลจากน้อยไปมาก<br>
+      • <strong>ฐานนิยม (Mode)</strong> = ข้อมูลที่มีความถี่สูงสุด (ซ้ำกันมากที่สุด)
+    </div>
+  </aside>
+
+  <main class="preview">
+    <div class="preview-head">
+      <h2>📄 ตัวอย่างใบงานขนาด A4</h2>
+      <span class="preview-pill" id="total">1 ชุด (แผ่น) • 10 ข้อต่อแผ่น</span>
+    </div>
+    <div id="sheets">
+    <section class="sheet ">
+      <header class="sheet-banner">
+        <div class="banner-left">
+          <span class="subject-tag">✦ ใบงานคณิตศาสตร์ • สถิติ</span>
+          <h1>เรื่อง การหาค่ากลางของข้อมูล</h1>
+          <p class="sheet-subtitle">คณิตศาสตร์พื้นฐาน • สถิติและการหาค่ากลางของข้อมูล</p>
+        </div>
+        <div class="banner-right">
+          <div class="set-badge">ชุดที่ 1 / 1</div>
+          <span class="level-badge">ระดับปานกลาง</span>
+        </div>
+      </header>
+
+      <div class="student-bar">
+        <div class="info-box"><strong>ชื่อ–สกุล</strong><span class="dotted-line"></span></div>
+        <div class="info-box"><strong>ชั้น</strong><span class="dotted-line"></span><strong>เลขที่</strong><span class="dotted-line"></span></div>
+        <div class="info-box score-box">คะแนน ............ / 10</div>
+      </div>
+
+      <div class="instruction">
+        <span class="instruction-icon">∑</span>
+        <span><strong>คำชี้แจง:</strong> พิจารณาชุดข้อมูลในแต่ละข้อ แล้วหาค่ากลางของข้อมูลตามที่โจทย์กำหนดให้ถูกต้อง</span>
+      </div>
+
+      <div class="questions ">
+        
+          <div class="q">
+            <div>
+              <div class="q-header">
+                <div class="q-title-wrap">
+                  <span class="num">1</span>
+                  <span class="q-prompt">หาค่าเฉลี่ยเลขคณิต (x̄)</span>
+                </div>
+                <span class="q-type-pill">ค่าเฉลี่ยเลขคณิต</span>
+              </div>
+              <div class="data-strip">
+                <span class="data-chip">4</span><span class="data-chip">12</span><span class="data-chip">23</span><span class="data-chip">5</span><span class="data-chip">19</span><span class="data-chip">6</span><span class="data-chip">22</span>
+              </div>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div>
+              <div class="q-header">
+                <div class="q-title-wrap">
+                  <span class="num">2</span>
+                  <span class="q-prompt">หามัธยฐาน (Median)</span>
+                </div>
+                <span class="q-type-pill">มัธยฐาน</span>
+              </div>
+              <div class="data-strip">
+                <span class="data-chip">14</span><span class="data-chip">5</span><span class="data-chip">22</span><span class="data-chip">23</span><span class="data-chip">17</span><span class="data-chip">5</span><span class="data-chip">17</span><span class="data-chip">13</span>
+              </div>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div>
+              <div class="q-header">
+                <div class="q-title-wrap">
+                  <span class="num">3</span>
+                  <span class="q-prompt">หาค่าเฉลี่ยเลขคณิต (x̄)</span>
+                </div>
+                <span class="q-type-pill">ค่าเฉลี่ยเลขคณิต</span>
+              </div>
+              <div class="data-strip">
+                <span class="data-chip">25</span><span class="data-chip">18</span><span class="data-chip">1</span><span class="data-chip">14</span><span class="data-chip">19</span><span class="data-chip">19</span>
+              </div>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div>
+              <div class="q-header">
+                <div class="q-title-wrap">
+                  <span class="num">4</span>
+                  <span class="q-prompt">หาฐานนิยม (Mode)</span>
+                </div>
+                <span class="q-type-pill">ฐานนิยม</span>
+              </div>
+              <div class="data-strip">
+                <span class="data-chip">15</span><span class="data-chip">8</span><span class="data-chip">3</span><span class="data-chip">9</span><span class="data-chip">15</span><span class="data-chip">13</span><span class="data-chip">10</span>
+              </div>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div>
+              <div class="q-header">
+                <div class="q-title-wrap">
+                  <span class="num">5</span>
+                  <span class="q-prompt">หาค่าเฉลี่ยเลขคณิต (x̄)</span>
+                </div>
+                <span class="q-type-pill">ค่าเฉลี่ยเลขคณิต</span>
+              </div>
+              <div class="data-strip">
+                <span class="data-chip">25</span><span class="data-chip">7</span><span class="data-chip">15</span><span class="data-chip">25</span><span class="data-chip">11</span><span class="data-chip">7</span>
+              </div>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div>
+              <div class="q-header">
+                <div class="q-title-wrap">
+                  <span class="num">6</span>
+                  <span class="q-prompt">หาฐานนิยม (Mode)</span>
+                </div>
+                <span class="q-type-pill">ฐานนิยม</span>
+              </div>
+              <div class="data-strip">
+                <span class="data-chip">25</span><span class="data-chip">7</span><span class="data-chip">19</span><span class="data-chip">8</span><span class="data-chip">4</span><span class="data-chip">19</span><span class="data-chip">13</span>
+              </div>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div>
+              <div class="q-header">
+                <div class="q-title-wrap">
+                  <span class="num">7</span>
+                  <span class="q-prompt">หามัธยฐาน (Median)</span>
+                </div>
+                <span class="q-type-pill">มัธยฐาน</span>
+              </div>
+              <div class="data-strip">
+                <span class="data-chip">7</span><span class="data-chip">12</span><span class="data-chip">19</span><span class="data-chip">23</span><span class="data-chip">21</span><span class="data-chip">6</span>
+              </div>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div>
+              <div class="q-header">
+                <div class="q-title-wrap">
+                  <span class="num">8</span>
+                  <span class="q-prompt">หามัธยฐาน (Median)</span>
+                </div>
+                <span class="q-type-pill">มัธยฐาน</span>
+              </div>
+              <div class="data-strip">
+                <span class="data-chip">21</span><span class="data-chip">9</span><span class="data-chip">10</span><span class="data-chip">22</span><span class="data-chip">24</span><span class="data-chip">9</span><span class="data-chip">23</span>
+              </div>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div>
+              <div class="q-header">
+                <div class="q-title-wrap">
+                  <span class="num">9</span>
+                  <span class="q-prompt">หาค่าเฉลี่ยเลขคณิต (x̄)</span>
+                </div>
+                <span class="q-type-pill">ค่าเฉลี่ยเลขคณิต</span>
+              </div>
+              <div class="data-strip">
+                <span class="data-chip">23</span><span class="data-chip">23</span><span class="data-chip">13</span><span class="data-chip">4</span><span class="data-chip">21</span><span class="data-chip">18</span><span class="data-chip">26</span><span class="data-chip">16</span>
+              </div>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div>
+              <div class="q-header">
+                <div class="q-title-wrap">
+                  <span class="num">10</span>
+                  <span class="q-prompt">หามัธยฐาน (Median)</span>
+                </div>
+                <span class="q-type-pill">มัธยฐาน</span>
+              </div>
+              <div class="data-strip">
+                <span class="data-chip">16</span><span class="data-chip">1</span><span class="data-chip">7</span><span class="data-chip">6</span><span class="data-chip">16</span><span class="data-chip">19</span><span class="data-chip">20</span><span class="data-chip">1</span>
+              </div>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+      </div>
+
+      <footer class="sheet-footer">
+        <span class="author-badge">จัดทำโดย : นางสาว จีราพรรณ พลภักดี</span>
+        <span class="formula-hint">โรงเรียนพนมศึกษา • กลุ่มสาระการเรียนรู้คณิตศาสตร์</span>
+      </footer>
+    </section>
+  </div>
+  </main>
+</div>
+
+<div class="saving" id="saving">กำลังสร้างไฟล์ภาพความละเอียดสูง กรุณารอสักครู่…</div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let worksheets = [], answersVisible = false;
+
+const rand = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+
+function shuffle(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = rand(0, i);
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function formatNum(n) {
+  return Number.isInteger(n) ? String(n) : Number(n.toFixed(2)).toString();
+}
+
+function calcStats(arr) {
+  const sorted = [...arr].sort((a, b) => a - b);
+  const n = sorted.length;
+  const sum = sorted.reduce((acc, v) => acc + v, 0);
+  const mean = sum / n;
+
+  let median;
+  if (n % 2 === 1) {
+    median = sorted[Math.floor(n / 2)];
+  } else {
+    median = (sorted[n / 2 - 1] + sorted[n / 2]) / 2;
+  }
+
+  const freq = {};
+  let maxFreq = 0;
+  for (const v of sorted) {
+    freq[v] = (freq[v] || 0) + 1;
+    if (freq[v] > maxFreq) maxFreq = freq[v];
+  }
+  const modes = Object.keys(freq)
+    .map(Number)
+    .filter(k => freq[k] === maxFreq)
+    .sort((a, b) => a - b);
+
+  return { sorted, n, sum, mean, median, modes, maxFreq };
+}
+
+// สร้างชุดข้อมูลให้เหมาะสมกับแต่ละชนิดของค่ากลาง
+function buildDataset(kind, level, maxNum) {
+  const minVal = maxNum >= 50 ? 10 : 1;
+  const size = level === "easy" ? rand(5, 6) : level === "medium" ? rand(6, 8) : rand(8, 10);
+
+  if (kind === "mode") {
+    // บังคับให้มีฐานนิยมชัดเจน 1 ค่า (ไม่ซ้ำหลายฐานนิยมจนสับสน)
+    const modeVal = rand(minVal, maxNum);
+    const modeCount = size >= 8 ? 3 : 2;
+    const nums = Array(modeCount).fill(modeVal);
+    const used = new Set([modeVal]);
+    while (nums.length < size) {
+      const candidate = rand(minVal, maxNum);
+      if (!used.has(candidate)) {
+        used.add(candidate);
+        nums.push(candidate);
+      }
+    }
+    return shuffle(nums);
+  }
+
+  if (kind === "mean" || kind === "all_three") {
+    // ปรับผลรวมให้หารด้วยจำนวนตัวได้ลงตัว หรือทศนิยม .5 สวยงาม
+    let nums = [];
+    if (kind === "all_three") {
+      const modeVal = rand(minVal, maxNum);
+      nums.push(modeVal, modeVal);
+      while (nums.length < size) {
+        nums.push(rand(minVal, maxNum));
+      }
+    } else {
+      for (let i = 0; i < size; i++) nums.push(rand(minVal, maxNum));
+    }
+
+    const sum = nums.reduce((a, b) => a + b, 0);
+    const rem = sum % size;
+    if (rem !== 0) {
+      const diff = size - rem;
+      if (nums[nums.length - 1] + diff <= maxNum + 5) {
+        nums[nums.length - 1] += diff;
+      } else if (nums[nums.length - 1] - rem >= 1) {
+        nums[nums.length - 1] -= rem;
+      }
+    }
+    return shuffle(nums);
+  }
+
+  // สำหรับมัธยฐาน
+  const nums = [];
+  for (let i = 0; i < size; i++) {
+    nums.push(rand(minVal, maxNum));
+  }
+  return shuffle(nums);
+}
+
+function makeQuestion(kind, level, maxNum) {
+  let data = buildDataset(kind, level, maxNum);
+  let stats = calcStats(data);
+
+  // ป้องกันกรณีสุ่มได้ฐานนิยมหลายตัวในโหมด mode หรือ all_three
+  let guard = 0;
+  while ((kind === "mode" || kind === "all_three") && (stats.maxFreq < 2 || stats.modes.length !== 1) && guard < 25) {
+    guard++;
+    data = buildDataset(kind, level, maxNum);
+    stats = calcStats(data);
+  }
+
+  const sortedText = stats.sorted.join(", ");
+
+  if (kind === "mean") {
+    return {
+      prompt: "หาค่าเฉลี่ยเลขคณิต (x̄)",
+      tag: "ค่าเฉลี่ยเลขคณิต",
+      data,
+      ans: formatNum(stats.mean),
+      explanation: `ผลรวม = ${stats.sum} ÷ ${stats.n} จำนวน = ${formatNum(stats.mean)}`
+    };
+  }
+
+  if (kind === "median") {
+    return {
+      prompt: "หามัธยฐาน (Median)",
+      tag: "มัธยฐาน",
+      data,
+      ans: formatNum(stats.median),
+      explanation: `เรียงข้อมูล: ${sortedText} → ค่ากลางคือ ${formatNum(stats.median)}`
+    };
+  }
+
+  if (kind === "mode") {
+    const modeAns = stats.maxFreq === 1 ? "ไม่มีฐานนิยม" : stats.modes.join(", ");
+    return {
+      prompt: "หาฐานนิยม (Mode)",
+      tag: "ฐานนิยม",
+      data,
+      ans: modeAns,
+      explanation: `เรียงข้อมูล: ${sortedText} → ซ้ำมากสุด (${stats.maxFreq} ครั้ง) คือ ${modeAns}`
+    };
+  }
+
+  // all_three
+  const modeAns = stats.maxFreq === 1 ? "ไม่มี" : stats.modes.join(", ");
+  return {
+    prompt: "หาค่าเฉลี่ย, มัธยฐาน, ฐานนิยม",
+    tag: "ครบทั้ง 3 ค่า",
+    data,
+    ans: `x̄=${formatNum(stats.mean)} | Med=${formatNum(stats.median)} | Mode=${modeAns}`,
+    explanation: `เรียง: ${sortedText} (รวม=${stats.sum}, n=${stats.n})`
+  };
+}
+
+function generate() {
+  const count = Math.max(1, Math.min(30, Number($("count").value) || 10));
+  $("count").value = count;
+  const sheetCount = Math.max(1, Math.min(40, Number($("sheetCount").value) || 1));
+  $("sheetCount").value = sheetCount;
+
+  const maxNum = Number($("maxNum").value);
+  const level = $("level").value;
+  const mode = $("mode").value;
+
+  const mixedKinds = ["mean", "median", "mode", "mean", "median"];
+  const kinds = mode === "mixed" ? mixedKinds : [mode];
+
+  const globallySeen = new Set();
+  worksheets = [];
+
+  for (let page = 0; page < sheetCount; page++) {
+    const items = [], seen = new Set();
+    let tries = 0;
+    while (items.length < count && tries < count * sheetCount * 160) {
+      tries++;
+      const kind = mode === "mixed" ? kinds[items.length % kinds.length] : kinds[0];
+      const q = makeQuestion(kind, level, maxNum);
+      const key = `${q.tag}:${q.data.join(",")}`;
+      if (!seen.has(key) && !globallySeen.has(key)) {
+        seen.add(key);
+        globallySeen.add(key);
+        items.push(q);
+      }
+    }
+    let fallback = 0;
+    while (items.length < count && fallback < count * 120) {
+      fallback++;
+      const q = makeQuestion(kinds[rand(0, kinds.length - 1)], level, maxNum);
+      const key = `${q.tag}:${q.data.join(",")}`;
+      if (!seen.has(key)) {
+        seen.add(key);
+        items.push(q);
+      }
+    }
+    if (mode === "mixed") {
+      for (let i = items.length - 1; i > 0; i--) {
+        const j = rand(0, i);
+        [items[i], items[j]] = [items[j], items[i]];
+      }
+    }
+    worksheets.push(items);
+  }
+  render();
+}
+
+function render() {
+  const levelNames = { easy: "ระดับง่าย", medium: "ระดับปานกลาง", hard: "ระดับท้าทาย" };
+  const levelText = levelNames[$("level").value];
+  const isWorkMode = $("layoutStyle").value === "work";
+  const subtitle = $("schoolName").value.trim() || "คณิตศาสตร์พื้นฐาน • สถิติและการหาค่ากลางของข้อมูล";
+
+  $("total").textContent = `${worksheets.length} ชุด (แผ่น) • ${$("count").value || 10} ข้อต่อแผ่น`;
+
+  $("sheets").innerHTML = worksheets.map((items, page) => `
+    <section class="sheet ${answersVisible ? "show-answers" : ""}">
+      <header class="sheet-banner">
+        <div class="banner-left">
+          <span class="subject-tag">✦ ใบงานคณิตศาสตร์ • สถิติ</span>
+          <h1>เรื่อง การหาค่ากลางของข้อมูล</h1>
+          <p class="sheet-subtitle">${escapeHtml(subtitle)}</p>
+        </div>
+        <div class="banner-right">
+          <div class="set-badge">ชุดที่ ${page + 1} / ${worksheets.length}</div>
+          <span class="level-badge">${levelText}</span>
+        </div>
+      </header>
+
+      <div class="student-bar">
+        <div class="info-box"><strong>ชื่อ–สกุล</strong><span class="dotted-line"></span></div>
+        <div class="info-box"><strong>ชั้น</strong><span class="dotted-line"></span><strong>เลขที่</strong><span class="dotted-line"></span></div>
+        <div class="info-box score-box">คะแนน ............ / ${items.length}</div>
+      </div>
+
+      <div class="instruction">
+        <span class="instruction-icon">∑</span>
+        <span><strong>คำชี้แจง:</strong> พิจารณาชุดข้อมูลในแต่ละข้อ แล้วหาค่ากลางของข้อมูลตามที่โจทย์กำหนดให้ถูกต้อง</span>
+      </div>
+
+      <div class="questions ${isWorkMode ? "work-mode" : ""}">
+        ${items.map((q, i) => `
+          <div class="q">
+            <div>
+              <div class="q-header">
+                <div class="q-title-wrap">
+                  <span class="num">${i + 1}</span>
+                  <span class="q-prompt">${q.prompt}</span>
+                </div>
+                <span class="q-type-pill">${q.tag}</span>
+              </div>
+              <div class="data-strip">
+                ${q.data.map(v => `<span class="data-chip">${v}</span>`).join("")}
+              </div>
+            </div>
+            <div class="work-lines">
+              <div class="work-line">${answersVisible ? "วิธีคิด: " + q.explanation : ""}</div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">${answersVisible ? "เฉลย =" : "ตอบ"}</span>
+              <span class="blank">${answersVisible ? q.ans : ""}</span>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+
+      <footer class="sheet-footer">
+        <span class="author-badge">จัดทำโดย : นางสาว จีราพรรณ พลภักดี</span>
+        <span class="formula-hint">โรงเรียนพนมศึกษา • กลุ่มสาระการเรียนรู้คณิตศาสตร์</span>
+      </footer>
+    </section>
+  `).join("");
+
+  $("toggle").textContent = answersVisible ? "✕ ซ่อนเฉลย" : "✓ แสดงเฉลย";
+}
+
+function escapeHtml(str) {
+  return str.replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+}
+
+$("new").addEventListener("click", generate);
+$("toggle").addEventListener("click", () => { answersVisible = !answersVisible; render(); });
+$("pdf").addEventListener("click", () => window.print());
+
+$("image").addEventListener("click", async () => {
+  const overlay = $("saving");
+  overlay.style.display = "flex";
+  try {
+    await document.fonts.ready;
+    const sheets = document.querySelectorAll(".sheet");
+    for (let i = 0; i < sheets.length; i++) {
+      const canvas = await html2canvas(sheets[i], { scale: 2, backgroundColor: "#ffffff", useCORS: true });
+      const a = document.createElement("a");
+      a.href = canvas.toDataURL("image/jpeg", 0.96);
+      a.download = `${answersVisible ? "เฉลย" : "ใบงาน"}-การหาค่ากลางของข้อมูล-ชุดที่-${i + 1}.jpg`;
+      a.click();
+      await new Promise(r => setTimeout(r, 250));
+    }
+  } catch (e) {
+    alert("ไม่สามารถสร้างไฟล์ JPG ได้ กรุณาลองใหม่");
+    console.error(e);
+  } finally {
+    overlay.style.display = "none";
+  }
+});
+
+["mode", "count", "sheetCount", "maxNum", "level"].forEach(id => $(id).addEventListener("change", generate));
+["layoutStyle", "schoolName"].forEach(id => $(id).addEventListener("input", render));
+
+$("level").addEventListener("change", () => {
+  $("levelHint").textContent = {
+    easy: "ง่าย: ชุดข้อมูล 5–6 จำนวน ตัวเลขไม่ซับซ้อน คำนวณได้รวดเร็ว",
+    medium: "ปานกลาง: ชุดข้อมูล 6–8 จำนวน คละทั้งจำนวนคู่และคี่ คำตอบลงตัวสวยงาม",
+    hard: "ยาก: ชุดข้อมูล 8–10 จำนวน ฝึกเรียงลำดับและหาค่ากลางอย่างแม่นยำ"
+  }[$("level").value];
+});
+
+document.querySelectorAll("[data-t]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.body.dataset.theme = btn.dataset.t;
+    document.querySelectorAll("[data-t]").forEach(x => x.classList.toggle("active", x === btn));
+  });
+});
+
+generate();
+</script>
+
+
+</body></html>
